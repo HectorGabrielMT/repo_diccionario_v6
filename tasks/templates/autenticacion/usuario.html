@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Usuario{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/externo/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/externo/dataTables.bootstrap5.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/propio/usuario.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+    <div class="panel-header">
+        <h3 class="mb-0">Ajustes de Usuario</h3>
+    </div>
+
+    <div class="row justify-content-center g-4">
+        <div class="col-12 col-md-6 d-flex">
+            <div class="card card-form p-4 w-100">
+                <div class="card-body">
+                    <h5 class="card-title text-center mb-4">Cambiar usuario</h5>
+                    <form action="{% url 'editar_usuario' %}" method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="usuario" class="form-label fw-semibold">Nuevo Usuario <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control px-3 py-2" id="usuario" name="usuario" autocomplete="off">
+                        </div>
+                        <div class="mb-4">
+                            <label for="clave_actual" class="form-label fw-semibold">Clave Actual <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control px-3 py-2" id="clave_actual" name="clave_actual">
+                        </div>
+                        <div class="d-grid mt-auto"> 
+                            <button type="submit" class="btn btn-principal px-4 py-2 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-person-check me-2"></i> Guardar Usuario
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 d-flex">
+            <div class="card card-form p-4 w-100">
+                <div class="card-body">
+                    <h5 class="card-title text-center mb-4">Cambiar clave</h5>
+                    <form action="{% url 'editar_clave' %}" method="post">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label for="clave_actual_pass" class="form-label fw-semibold">Clave Actual <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control px-3 py-2" id="clave_actual_pass" name="clave_actual">
+                        </div>
+                        <div class="mb-3">
+                            <label for="nueva_clave" class="form-label fw-semibold">Nueva Clave <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control px-3 py-2" id="nueva_clave" name="nueva_clave">
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmacion_clave" class="form-label fw-semibold">Confirmar Clave <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control px-3 py-2" id="confirmacion_clave" name="confirmacion_clave">
+                        </div>
+                        <div class="d-grid mt-auto"> 
+                            <button type="submit" class="btn btn-principal px-4 py-2 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-key me-2"></i> Guardar Clave
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'JavaScript/externo/jquery-3.7.1.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/dataTables.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/dataTables.bootstrap5.js' %}"></script>
+    <script src="{% static 'JavaScript/datatables.js' %}"></script>
+{% endblock %}

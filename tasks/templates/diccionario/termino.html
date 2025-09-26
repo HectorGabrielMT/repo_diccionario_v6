@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Término{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/externo/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/externo/dataTables.bootstrap5.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/propio/diccionario.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+    <div class="panel-header">
+        <h3 class="mb-0">Términos</h3>
+    </div>
+
+    {% if documentos %}
+        <div class="table-responsive">
+            <table class="table align-middle mb-0" id="tabla">
+                <thead>
+                    <tr>
+                        <th scope="col">Archivo</th>
+                        <th scope="col">Término de búsqueda</th>
+                        <th scope="col">Diccionario</th>
+                        <th scope="col" class="text-center">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for documento in documentos %}
+                        <tr class="text-truncate">
+                            <td class="text-muted text-truncate">{{ documento.nombre }}</td>
+                            <td class="fw-bold text-truncate">{{ documento.termino|default:"[Sin término.]" }}</td>
+                            <td class="text-muted text-truncate">{{ documento.diccionario.nombre}}</td>
+                            <td class="text-center">
+                                <a href="{% url 'vista_termino_editar' documento.id %}" class="btn btn-action btn-editar" data-bs-toggle="tooltip" title="Editar término">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center p-4" role="alert">
+            <h4 class="alert-heading"><i class="bi bi-info-circle-fill me-2"></i> Información</h4>
+            <p class="mb-0">No hay documentos registrados.</p>
+        </div>
+    {% endif %}
+</div>
+    
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'JavaScript/externo/jquery-3.7.1.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/dataTables.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/dataTables.bootstrap5.js' %}"></script>
+    <script src="{% static 'JavaScript/datatables.js' %}"></script>
+{% endblock %}

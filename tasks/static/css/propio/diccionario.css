@@ -1,0 +1,199 @@
+/* Estilos Generales */
+/* Estilos para la página de búsqueda (Diccionario) */
+:root {
+    --color-principal: #002A5A;
+}
+body {
+    background-color: #ffffff;
+    font-family: 'Open Sans', sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+/* Estilo para el encabezado del panel */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 1rem;
+    text-align: center; /* Se mantiene para compatibilidad con la segunda versión del código */
+}
+
+.panel-header h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color:var(--color-principal);
+    margin: 0;
+}
+
+/* Estilo de los formularios y contenedores de formularios */
+.upload-form-container, form {
+    background-color: #fff;
+    padding: 2rem;
+}
+
+.upload-form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3rem;
+    padding: 2rem; /* Se mantiene para consistencia */
+}
+
+.form-label {
+    color: #495057;
+    font-weight: 600;
+}
+
+/* Estilos de la información de texto */
+.info-text {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Estilo para los botones principales */
+.btn-principal,
+.btn-new-diccionario {
+    background-color:var(--color-principal);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 0.25rem;
+    transition: background-color 0.3s ease;
+    border: none;
+}
+
+.btn-principal:hover,
+.btn-new-diccionario:hover {
+    background-color: var(--color-principal);
+    color: #fff;
+}
+
+.btn-link-back {
+    color: #495057;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    font-weight: 600;
+}
+
+.btn-link-back:hover {
+    color:var(--color-principal);
+}
+
+/* Estilo para la tabla de documentos y diccionarios */
+#tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+}
+
+#tabla thead th {
+    background-color:var(--color-principal);
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 1rem;
+    border-bottom: 2px solid var(--color-principal);
+}
+
+#tabla tbody td {
+    padding: 1rem;
+    color: #495057;
+    vertical-align: middle;
+    border-bottom: 1px solid #e9ecef;
+}
+
+#tabla tbody tr:hover {
+    background-color: #f2a81d1a;
+    transition: background-color 0.2s ease;
+}
+
+/* Estilo para los botones de acción más pequeños y profesionales */
+.btn-action {
+    background-color: transparent;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.btn-action:hover {
+    background-color: #f0f0f0;
+}
+
+.btn-action .bi {
+    font-size: 1rem;
+}
+
+.btn-eliminar .bi {
+    color: #dc3545;
+}
+
+.btn-ver .bi {
+    color: #007bff;
+}
+
+.btn-editar .bi {
+    color: #17a2b8;
+}
+
+/* Contenedor de botones para evitar saltos de línea */
+.btn-group-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+/* Estilo para las alertas de información */
+.alert-info {
+    background-color: #e0f7fa;
+    color: #00796b;
+    border-color: #b2ebf2;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+
+
+/* Nuevo estilo para el control de selección de archivos */
+.custom-file-label {
+    background-color: #fff;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+    font-weight: 600;
+    color: #555;
+    width: 100%;
+}
+
+.custom-file-label:hover {
+    background-color: #f8f9fa;
+    border-color: #999;
+}
+
+.custom-file-label i {
+    font-size: 1.5rem;
+    color: #004d99;
+}
+
+.custom-file-label span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80%;
+}

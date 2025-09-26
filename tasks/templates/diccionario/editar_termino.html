@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Editar término{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/externo/bootstrap.min.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/propio/diccionario.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="container my-5 d-flex flex-column align-items-center">
+        <div class="panel-header w-100" style="max-width: 450px;">
+            <h3 class="mb-0">Editar término</h3>
+            <a href="{% url 'vista_termino_documento' %}" class="btn btn-link-back d-flex align-items-center justify-content-center">
+                <i class="bi bi-arrow-left me-2"></i> Volver 
+            </a>
+        </div>
+
+        <form action="{% url 'editar_termino' documento.id %}" method="post" class="w-100" style="max-width: 450px;">
+            {% csrf_token %}
+            <div class="info-text">Documento: <span class="fw-bold">{{ documento.nombre }}</span></div>
+            <div class="info-text">Diccionario: <span class="fw-bold">{{ documento.diccionario.nombre }}</span></div>
+            <div class="info-text mb-3">Término actual: <span class="fw-bold">{{ documento.termino }}</span></div>
+            <div class="mb-3">
+                <label for="termino" class="form-label">Nuevo término <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="termino"
+                    name="termino" maxlength="100" autocomplete="off" value="{{ documento.termino }}">
+            </div>
+
+            <div class="d-grid gap-3 pt-2">
+                <button type="submit" class="btn btn-principal d-flex align-items-center justify-content-center">
+                    <i class="bi bi-check-circle me-2"></i> Guardar cambios
+                </button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

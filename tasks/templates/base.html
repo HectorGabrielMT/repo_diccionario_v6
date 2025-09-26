@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Diccionario de terminos">
+    <link rel="icon" type="image/png" href="{% static 'icon/icono.png' %}">
+    <title>{% block title %}Diccionario{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{% static 'css/externo/bootstrap.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Estilo fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="{% static 'css/propio/base.css' %}">
+
+    {% block extra_css %}
+        <!-- Estilos adicionales -->
+    {% endblock %}
+
+</head>
+<body>
+    
+
+<nav class="navbar">
+    <div class="navbar-left">
+        <a href="{% url 'vista_principal' %}" class="navbar-logo-container">
+            <img src="{% static 'icon/logo.png' %}" alt="Logo" class="navbar-logo">
+        </a>
+        <a href="{% url 'vista_principal' %}" class="navbar-title-group">
+            <span class="navbar-title">Academia Nacional de Letras</span>
+            <span class="navbar-subtitle">anl-buscalex.uy</span>
+        </a>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    {% if user.is_authenticated %}
+        <div class="navbar-right-wrapper" id="navbarMenu"> 
+            <ul class="navbar-right">
+                <li class="{% if request.resolver_match.url_name == 'vista_principal' %}active{% endif %}">
+                    <a href="{% url 'vista_principal' %}" class="navbar-icon-link">
+                        <i class="bi bi-house-door-fill"></i>
+                        <span class="nav-link-text">Inicio</span>
+                    </a>
+                </li>
+                <li class="{% if request.resolver_match.url_name == 'vista_panel_diccionario' or 'coleccion_diccionario' in request.resolver_match.url_name %}active{% endif %}">
+                    <a href="{% url 'vista_panel_diccionario' %}" class="navbar-icon-link">
+                        <i class="bi bi-journals"></i>
+                        <span class="nav-link-text">Diccionarios</span>
+                    </a>
+                </li>
+                <li class="{% if request.resolver_match.url_name == 'vista_termino_documento' %}active{% endif %}">
+                    <a href="{% url 'vista_termino_documento' %}" class="navbar-icon-link">
+                        <i class="bi bi-card-text"></i>
+                        <span class="nav-link-text">Términos</span>
+                    </a>
+                </li>
+                <li class="{% if request.resolver_match.url_name == 'vista_usuario' %}active{% endif %}">
+                    <a href="{% url 'vista_usuario' %}" class="navbar-icon-link">
+                        <i class="bi bi-person-circle"></i>
+                        <span class="nav-link-text">Usuario</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'cerrar_sesion' %}" class="navbar-icon-link">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span class="nav-link-text">Salir</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    {% endif %}
+</nav>
+
+
+
+
+
+    {% if messages %}
+        <div class="position-fixed top-0 end-0 p-3" style="z-index: 1080;"> 
+            {% for message in messages %}
+                <div 
+                    class="alerta alert alert-dismissible fade show rounded-3 shadow-sm border-0 mb-2 
+                            {% if message.tags == 'error' %}alert-danger
+                            {% elif message.tags == 'success' %}alert-success
+                            {% elif message.tags == 'warning' %}alert-warning
+                            {% else %}alert-info{% endif %}" 
+                    role="alert"
+                    style="max-width: 350px;">
+                    
+                    <div class="d-flex align-items-center">
+                        <i class="me-2 fs-5
+                            {% if message.tags == 'error' %}bi bi-exclamation-octagon-fill text-danger
+                            {% elif message.tags == 'success' %}bi bi-check-circle-fill text-success
+                            {% elif message.tags == 'warning' %}bi bi-exclamation-triangle-fill text-warning
+                            {% else %}bi bi-info-circle-fill text-info{% endif %}"></i>
+                        <div>
+                            {{ message }}
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    
+    {% block content %}
+        <!-- Contenido principal -->
+    {% endblock %}
+
+
+    
+    <!-- Propio -->
+    <script src="{% static 'JavaScript/principal.js' %}"></script>
+    <!-- Bootstrap -->
+    <script src="{% static 'JavaScript/externo/bootstrap.bundle.min.js' %}"></script>
+    <!-- Sweetalert2 -->
+    <script src="{% static 'JavaScript/externo/sweetalert.js' %}"></script>
+
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("navbarMenu");
+            menu.classList.toggle("active");
+        }
+    </script>
+    <script>
+        function toggleMenu() {
+            // Obtenemos el contenedor de los enlaces por su ID
+            var menu = document.getElementById("navbarMenu");
+            
+            // La función .classList.toggle() añade la clase 'active' si no está presente, y la quita si sí lo está.
+            menu.classList.toggle("active");
+        }
+    </script>
+    <script>
+      // Espera 5 segundos y cierra solo los elementos con la clase .alerta
+      setTimeout(() => {
+        const alerts = document.querySelectorAll('.alerta');
+        alerts.forEach(alert => {
+          const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+          bsAlert.close();
+        });
+      }, 5000);
+    </script>
+
+    {% block extra_js %}
+        <!-- Scripts -->
+    {% endblock %}
+
+</body>
+</html>

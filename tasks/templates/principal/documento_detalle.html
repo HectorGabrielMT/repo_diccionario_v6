@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Visor{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/externo/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/propio/index.css' %}">
+    <style>
+        :root {
+            --color-principal: #002A5A;
+            --color-secundario: #004d99;
+            --color-acento: #530015;
+            --color-fondo: #f7f7f7;
+            --color-texto: #333;
+            --color-gris-claro: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+        }
+
+        .document-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .header-visor {
+            /* Cambio: Usar flexbox para justificar el contenido */
+            display: flex;
+            justify-content: space-between; /* Alinea los extremos */
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .btn-link-back {
+            color: var(--color-texto);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .btn-link-back:hover {
+            color: var(--color-secundario);
+        }
+
+        .btn-nav {
+            background-color: var(--color-secundario);
+            color: #fff;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background-color: #003366;
+        }
+
+        .btn-nav:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .document-viewer-card {
+            border: 1px solid var(--color-gris-claro);
+            border-radius: 1rem;
+            overflow: hidden;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .viewer-content {
+            height: 65vh;
+            overflow: auto;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .document-title {
+            color: var(--color-principal);
+            font-weight: 700;
+        }
+
+        .text-muted {
+            color: #6c757d !important;
+        }
+
+        .fw-bold {
+            font-weight: 700 !important;
+        }
+
+        .img-fluid { /* Ajustado para que la imagen se ajuste a la altura del contenedor si es necesario */
+            max-width: 100%;
+            max-height: 100%; /* Limita la altura máxima al 100% del padre */
+            width: auto; /* Permite que el ancho se ajuste proporcionalmente */
+            height: auto; /* Permite que la altura se ajuste proporcionalmente */
+            display: block;
+            margin: auto;
+            border-radius: 0.5rem;
+        }
+
+        .btn-principal {
+            background-color: var(--color-secundario);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+        }
+        .btn-principal:hover {
+            background-color: #003366;
+            color: #fff;
+        }
+
+        .btn-principal i {
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .header-visor {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .document-container {
+                padding: 1rem;
+            }
+            /* Asegurar que los contenedores en móvil mantengan el ancho completo */
+            .header-visor > div {
+                width: 100%;
+                /* Restablecer la alineación para que los botones de nav queden a la izquierda en móvil */
+                justify-content: flex-start !important; 
+            }
+            /* Alinear el botón de Volver a la derecha en móvil */
+            .header-visor > a {
+                width: 100%;
+                text-align: right;
+                justify-content: flex-end;
+            }
+            .document-title {
+                margin-top: 1rem;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="document-container">
+    <div class="header-visor">
+        
+        <div class="d-flex gap-2 align-items-center order-md-1">
+            
+            {% if prev_result %}
+                <a href="{% url 'documento_detalle' prev_result.0 prev_result.1 %}" class="btn btn-nav"
+                    data-bs-toggle="tooltip" data-bs-placement="top" title="Anterior">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            {% else %}
+                <button class="btn btn-nav" disabled
+                    data-bs-toggle="tooltip" data-bs-placement="top" title="Documento Anterior (No disponible)">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+            {% endif %}
+
+            <h4 class="mb-0 mx-2 document-title">{{ termino }}</h4>
+
+            {% if next_result %}
+                <a href="{% url 'documento_detalle' next_result.0 next_result.1 %}" class="btn btn-nav"
+                    data-bs-toggle="tooltip" data-bs-placement="top" title="Siguiente">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            {% else %}
+                <button class="btn btn-nav" disabled
+                    data-bs-toggle="tooltip" data-bs-placement="top" title="Siguiente Documento (No disponible)">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            {% endif %}
+
+            {% if documento.is_image %}
+                <button onclick="zoomOut()" class="btn btn-nav ms-3"
+                    data-bs-toggle="tooltip" data-bs-placement="top" title="Alejar">
+                    <i class="bi bi-zoom-out"></i>
+                </button>
+                <button onclick="zoomIn()" class="btn btn-nav"
+                    data-bs-toggle="tooltip" data-bs-placement="top" title="Acercar">
+                    <i class="bi bi-zoom-in"></i>
+                </button>
+            {% endif %}
+        </div>
+        <a href="{% url 'busqueda' %}{% if params %}?{{ params }}{% endif %}"
+            class="btn btn-link-back d-inline-flex align-items-center ms-auto order-md-2">
+            <i class="bi bi-arrow-left me-2"></i> Volver
+        </a>
+        </div>
+
+    <div class="document-viewer-card mb-4">
+        <div class="viewer-content">
+            {% if documento.is_pdf %}
+                <object data="{{ documento.archivo.url }}" type="application/pdf" class="w-100 h-100">
+                    <div class="p-3 text-center">
+                        <p class="alert alert-info small" role="alert">
+                            Tu navegador no soporta PDF embebido.
+                            <a href="{{ documento.archivo.url }}" target="_blank" rel="noopener"
+                                class="btn btn-primary btn-sm mt-2">Ver PDF en una pestaña nueva</a>
+                        </p>
+                    </div>
+                </object>
+            {% elif documento.is_image %}
+                <img src="{{ documento.archivo.url }}" alt="{{ documento.nombre }}" class="img-fluid rounded"
+                    id="zoomable-img">
+            {% else %}
+                <div class="alert alert-warning text-center m-3 small" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i> Vista previa no disponible para este tipo de archivo.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3">
+        <a href="{{ documento.archivo.url }}" target="_blank" rel="noopener" class="btn btn-principal d-flex align-items-center">
+            <i class="bi bi-box-arrow-up-right me-2"></i> Abrir documento en una nueva pestaña
+        </a>
+        <a href="{{ documento.archivo.url }}" download="{{ documento.nombre }}" class="btn btn-principal d-flex align-items-center">
+            <i class="bi bi-download me-2"></i> Descargar
+        </a>
+    </div>
+</div>
+
+<script>
+    let zoom = 1.0;
+    const zoomableImg = document.getElementById('zoomable-img');
+    
+    function setZoom() {
+        if (zoomableImg) {
+            zoomableImg.style.transform = `scale(${zoom})`;
+            zoomableImg.style.transformOrigin = 'center center';
+            if (zoom === 1.0) {
+                zoomableImg.style.maxWidth = '100%';
+                zoomableImg.style.maxHeight = '100%';
+                zoomableImg.style.width = 'auto';
+                zoomableImg.style.height = 'auto';
+            }
+        }
+    }
+
+    function zoomIn() {
+        zoom = Math.min(zoom + 0.1, 3.0);
+        setZoom();
+    }
+    
+    function zoomOut() {
+        zoom = Math.max(zoom - 0.1, 0.5);
+        setZoom();
+    }
+
+    window.addEventListener('load', function() {
+        zoom = 1.0;
+        setZoom();
+    });
+</script>
+{% endblock %}

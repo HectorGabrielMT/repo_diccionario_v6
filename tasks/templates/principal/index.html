@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Diccionario{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/externo/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/externo/dataTables.bootstrap5.css' %}">
+    <link rel="stylesheet" href="{% static 'css/propio/index.css' %}">
+{% endblock %}
+
+{% block content %}
+    <main>
+        <div class="search-section">
+            <div class="search-form d-flex align-items-stretch mb-1">
+                <h2 style="color: white; margin-right: auto; font-size: 1.3rem;">Buscar:</h2>
+            </div>
+            <form method="get" action="{% url 'busqueda' %}">
+                {% csrf_token %}
+                <div class="search-form d-flex align-items-stretch">
+                    <input type="text" class="form-control" id="termino" name="termino" value="{{ termino }}" autocomplete="off">
+                    <select class="form-select w-auto border" name="tipo" id="tipo" aria-label="Tipo de búsqueda">
+                        <option value="contiene" {% if tipo_busqueda == 'contiene' %}selected{% endif %}>Contiene</option>
+                        <option value="exacto" {% if tipo_busqueda == 'exacto' %}selected{% endif %}>Exacto</option>
+                        <option value="empieza" {% if tipo_busqueda == 'empieza' %}selected{% endif %}>Empieza con</option>
+                        <option value="termina" {% if tipo_busqueda == 'termina' %}selected{% endif %}>Termina con</option>
+                    </select>
+                    <select id="diccionario_id" name="diccionario_id" class="form-select w-auto border">
+                        <option value="">Todos</option>
+                        {% for dic in diccionarios %}
+                            <option value="{{ dic.id }}" {% if dic.id == diccionario_id %}selected{% endif %}>
+                                {{ dic.nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <select id="temaOP" name="temaOP" class="form-select w-auto border">
+                        <option value="normal" {% if tema_busqueda == 'normal' %}selected{% endif %}>Normal</option>
+                        <option value="tema" {% if tema_busqueda == 'tema' %}selected{% endif %}>TEMA</option>
+                    </select>
+                    <button class="btn search-button" type="submit">Consultar</button>
+                </div>
+            </form>
+        </div>
+        {% if request.GET %}
+            {% if documentos %}
+                <section class="content-section">
+                    <div class="results-header">
+                        <h6>
+                            Resultados de la Búsqueda <span class="count">[{{ total }} encontrados]</span>
+                        </h6>
+                        <select id="vistaSelector" class="view-selector">
+                            <option value="cartas">Vista ficha</option>
+                            <option value="tabla" selected>Vista lista</option>
+                        </select>
+                    </div>
+
+                    <div id="vistaCartas" style="display: none;">
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                            {% for doc_info in documentos %}
+                                <div class="col">
+                                            <a href="{% url 'documento_detalle' doc_info.id forloop.counter0 %}" class="text-decoration-none" title="Ver documento">
+                                        <div class="card card-busqueda h-100 border rounded-4 transition-all" style="border-color: rgba(13, 110, 253, 0.15); transition: transform 0.3s, box-shadow 0.3s;">
+                                            <div class="card-header text-center bg-light border-bottom-0 rounded-top-4 py-3">
+                                                <span class="mostrar-diccionario text-primary fw-bold"
+                                                    role="button"
+                                                    style="text-decoration: underline; cursor: pointer;"
+                                                    data-nombre="{{ doc_info.diccionario.nombre }}"
+                                                    data-descripcion="{{ doc_info.diccionario.descripcion }}"
+                                                    data-autor="{{ doc_info.diccionario.autor }}"
+                                                    data-fecha_creacion='{{ doc_info.diccionario.fecha_creacion|date:"d/m/Y" }}'>
+                                                    {{ doc_info.diccionario.nombre }}
+                                                </span>
+                                            </div>
+                                            <div class="card-body d-flex flex-column justify-content-between px-4 py-3">
+                                                <h5 class="card-title text-center fw-bold text-dark-emphasis mb-4 fs-4">
+                                                    {{ doc_info.nombre }}
+                                                    {% if doc_info.numero %}
+                                                        <span style="font-size: 0.7rem; color: #072A9C;">{{ doc_info.numero|stringformat:"03d" }}</span>
+                                                    {% endif %}
+                                                </h5>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div id="vistaTabla">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="tabla">
+                                <thead class="table-custom-header">
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Diccionario</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for doc_info in documentos %}
+                                        <tr class="fila-clicable" data-href="{% url 'documento_detalle' doc_info.id forloop.counter0 %}">
+                                            <td class="py-3 ps-4 fw-bold text-dark-emphasis position-relative">
+                                                {{ doc_info.nombre }}
+                                                {% if doc_info.numero %}
+                                                    <span style="font-size: 0.7rem; color: #072A9C;">{{ doc_info.numero|stringformat:"03d" }}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="py-3 ps-4 position-relative text-dark-emphasis">
+                                                <span class="mostrar-diccionario"
+                                                    role="button"
+                                                    style="text-decoration: underline; cursor: pointer;"
+                                                    data-nombre="{{ doc_info.diccionario.nombre }}"
+                                                    data-descripcion="{{ doc_info.diccionario.descripcion }}"
+                                                    data-autor="{{ doc_info.diccionario.autor }}"
+                                                    data-fecha_creacion='{{ doc_info.diccionario.fecha_creacion|date:"d/m/Y" }}'>
+                                                    {{ doc_info.diccionario.nombre }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                </section>
+            {% else %}
+                <div class="alert text-center p-4 bg-light" role="alert" style="color: #3c3c3c;">
+                    <h4 class="alert-heading mb-3" style="font-weight: bold; font-size: 1.5rem;">
+                        <i class="bi bi-exclamation-triangle-fill me-2 text-danger"></i>¡Sin resultados!
+                    </h4>
+                    <p class="mb-0" style="font-size: 1.1rem;">
+                        No se encontraron documentos que coincidan con tus criterios de búsqueda.
+                    </p>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="alert text-center p-4 bg-light" role="alert" style="color: #3c3c3c;">
+                <h4 class="alert-heading mb-3" style="font-weight: bold; font-size: 1.5rem;">
+                    <i class="bi bi-info-circle-fill me-2 text-primary"></i>Realice una búsqueda
+                </h4>
+                <p class="mb-0" style="font-size: 1.1rem;">
+                    Escriba un término para comenzar
+                </p>
+            </div>
+        {% endif %}
+
+    </main>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'JavaScript/externo/jquery-3.7.1.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/dataTables.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/dataTables.bootstrap5.js' %}"></script>
+    <script>
+        $(document).ready(function() {
+            if ($.fn.DataTable.isDataTable('#tabla')) {
+                $('#tabla').DataTable().destroy();
+            }
+            $('#tabla').DataTable({
+                paging: true,
+                searching: false,
+                ordering: false,
+                info: false,
+                lengthChange: false,   // Oculta el selector de cantidad de filas
+                pageLength: 50,         // Muestra 50 filas por defecto
+                language: {
+                    "sProcessing":     "Procesando...",
+                    "sZeroRecords":    "No se encontraron resultados",
+                    "sEmptyTable":     "No hay datos disponibles en la tabla",
+                    "sInfoEmpty":      "Mostrando 0 a 0 de 0 registros",
+                    "sInfoFiltered":   "(filtrado de _MAX_ registros en total)",
+                    "oPaginate": {
+                        "sFirst":      "Primero",
+                        "sLast":       "Último",
+                        "sNext":       "Siguiente",
+                        "sPrevious":   "Anterior"
+                    }
+                }
+            });
+
+            // Ajuste de columnas al cambiar de pestaña
+            $('#myTab button').on('shown.bs.tab', function (event) {
+                if ($(event.target).attr('id') === 'dictionary-management-tab') {
+                    if ($.fn.DataTable.isDataTable('#tabla')) {
+                        $('#tabla').DataTable().columns.adjust().draw();
+                    }
+                }
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".fila-clicable").forEach(fila => {
+                fila.addEventListener("click", function (e) {
+                    if (!e.target.classList.contains("mostrar-diccionario")) {
+                        window.location.href = this.dataset.href;
+                    }
+                });
+            });
+
+            const vistaSelector = document.getElementById("vistaSelector");
+            const vistaCartas = document.getElementById("vistaCartas");
+            const vistaTabla = document.getElementById("vistaTabla");
+            
+            // Oculta la vista de cartas al cargar la página si el selector no está en "cartas"
+            if (vistaSelector.value !== "cartas") {
+                vistaCartas.style.display = "none";
+            }
+            
+            vistaSelector.addEventListener("change", function () {
+                if (this.value === "cartas") {
+                    vistaCartas.style.display = "block";
+                    vistaTabla.style.display = "none";
+                } else {
+                    vistaCartas.style.display = "none";
+                    vistaTabla.style.display = "block";
+                    if ($.fn.DataTable.isDataTable('#tabla')) {
+                        $('#tabla').DataTable().columns.adjust().draw();
+                    }
+                }
+            });
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,75 @@
+:root {
+    --color-principal: #002A5A;
+}
+
+/* General Styles */
+body {
+    background-color: #ffffff;
+    font-family: 'Open Sans', sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+/* Panel and Card Styles */
+.panel-header {
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 1rem;
+    text-align: center;
+}
+
+.panel-header h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-principal);
+    margin: 0;
+}
+
+/* Updated rule to remove the box effect */
+.card-form, form {
+    background-color: #fff;
+    padding: 2rem;
+    border: none;
+    box-shadow: none;
+}
+
+.card-title {
+    font-weight: 600;
+    color:var(--color-principal);
+}
+
+/* Form Element Styles */
+.form-label {
+    color: #495057;
+    font-weight: 600;
+}
+
+/* Button Styles */
+.btn-principal {
+    background-color:var(--color-principal);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 0.25rem;
+    transition: background-color 0.3s ease;
+    border: none;
+}
+
+.btn-principal:hover {
+    background-color: var(--color-principal);
+    color: #fff;
+}
+
+.btn-link-back {
+    color: #495057;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    font-weight: 600;
+}
+
+.btn-link-back:hover {
+    color: #004d99;
+}

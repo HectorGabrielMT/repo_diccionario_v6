@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Coleccion{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/externo/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/externo/dataTables.bootstrap5.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/propio/diccionario.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <div class="panel-header d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Colección de {{ diccionario.nombre }}</h3>
+            <a href="{% url 'vista_panel_diccionario' %}" class="btn btn-link-back">
+                <i class="bi bi-arrow-left me-2"></i> Volver
+            </a>
+        </div>
+        
+        <div class="upload-form-container">
+            <h5 class="mb-4 text-secondary text-center">Añadir nuevos documentos</h5>
+            <form id="uploadForm" action="{% url 'subir_documentos' diccionario.id %}" method="post" enctype="multipart/form-data" class="w-100" style="max-width: 500px;">
+                {% csrf_token %}
+
+                <div class="mb-4 custom-file-input-container">
+                    <input type="file" class="form-control d-none" id="archivos" name="archivos" accept="image/*,application/pdf" multiple>
+                    <label for="archivos" class="custom-file-label d-flex align-items-center justify-content-center">
+                        <i class="bi bi-upload me-2"></i> <span>Seleccionar Archivos</span>
+                    </label>
+                    <div class="form-text text-muted mt-2 text-center">Es posible seleccionar archivos imágenes o PDFs.</div>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-principal px-4 py-2 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-cloud-arrow-up me-2"></i> Subir Documentos
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel-header d-flex justify-content-between align-items-center mb-0">
+            <h4 class="mb-0">Documentos Subidos</h4>
+        </div>
+        <div class="container mt-5 mb-5 p-0">
+            {% if documentos %}
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" id="tabla">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="py-3 ps-4">Nombre del Archivo</th>
+                                <th scope="col" class="py-3 pe-4 text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for documento in documentos %}
+                                <tr>
+                                    <td class="py-3 ps-4 fw-bold text-dark">{{ documento.nombre }}</td>
+                                    <td class="py-3 pe-4 text-center">
+                                        <div class="btn-group-actions">
+                                            <a href="#"
+                                               class="btn btn-action btn-eliminar confirm-delete-btn"
+                                               data-delete-url="{% url 'eliminar_documento' documento.id %}"
+                                               data-item-name="{{ documento.nombre }}"
+                                               data-item-type="documento"
+                                               data-bs-toggle="tooltip" data-bs-placement="top" title="Eliminar">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info text-center p-4" role="alert">
+                    <h5 class="alert-heading"><i class="bi bi-info-circle-fill me-2"></i> Sin Documentos</h5>
+                    <p class="mb-0">Este diccionario aún no tiene documentos. ¡Sube tu primer archivo usando el formulario de arriba!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'JavaScript/externo/jquery-3.7.1.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/dataTables.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/dataTables.bootstrap5.js' %}"></script>
+    <script src="{% static 'JavaScript/datatables.js' %}"></script>
+
+    <script>
+    document.getElementById('archivos').addEventListener('change', function() {
+        const fileCount = this.files.length;
+        const label = document.querySelector('.custom-file-label span');
+        const icon = document.querySelector('.custom-file-label i');
+        
+        if (fileCount === 1) {
+            label.textContent = this.files[0].name;
+        } else if (fileCount > 1) {
+            label.textContent = `${fileCount} archivos seleccionados`;
+        } else {
+            label.textContent = 'Seleccionar Archivos';
+        }
+    });
+
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        Swal.fire({
+            title: 'Subiendo documentos...',
+            text: 'Por favor espera mientras se procesan los archivos.',
+            icon: 'info',
+            allowOutsideClick: false,
+            showConfirmButton: false,
+            didOpen: () => {
+                Swal.showLoading();
+                setTimeout(() => {
+                    e.target.submit();
+                }, 800);
+            }
+        });
+    });
+    </script>
+{% endblock %}

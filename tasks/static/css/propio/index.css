@@ -1,0 +1,295 @@
+/* Estilos para la página de búsqueda (Diccionario) */
+:root {
+    --color-principal: #002A5A;
+}
+
+body {
+    background-color: #f7f7f7;
+    color: #333;
+    margin: 0;
+}
+
+.main-header {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+.logo {
+    gap: 10px;
+}
+
+.logo img {
+    height: 40px;
+}
+
+.logo span {
+    font-weight: 700;
+    font-size: 1.2em;
+    color: #004d99;
+}
+
+.academias img {
+    height: 35px;
+    margin-left: 15px;
+}
+
+.menu-icon {
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-icon .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    border-radius: 2px;
+}
+
+.search-section {
+    background-color: var(--color-principal);
+    padding: 30px 20px;
+}
+
+.search-form {
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.search-form .form-control, .search-form .form-select {
+    border: none;
+    padding: 15px;
+    font-size: 1em;
+    border-radius: 0;
+}
+.search-form .form-control {
+    border: none;
+    padding: 15px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #004A9E;
+}
+
+.search-form .form-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+}
+
+.search-form .btn {
+    background-color: #530015;
+    color: #fff;
+    font-weight: 700;
+    padding-left: 30px;
+    padding-right: 30px;
+    border-radius: 0 4px 4px 0;
+}
+
+.search-sponsor {
+    color: #fff;
+    font-size: 0.8em;
+    margin-top: 15px;
+}
+
+.search-sponsor img {
+    height: 20px;
+}
+
+.content-section {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.results-header h6 {
+    color: #555;
+    font-weight: 400;
+}
+
+.results-header .count {
+    font-weight: 700;
+    color: var(--color-principal);
+}
+
+.results-header .view-selector {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    background-color: #fff;
+    color: #555;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+}
+
+.table-custom-header th {
+    background-color: var(--color-principal) !important;
+    color: #fff;
+    border: 1px solid var(--color-principal) !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f2a81d40 !important;
+    cursor: pointer;
+}
+
+.table-hover tbody tr:last-of-type {
+    border-bottom: 2px solid #004d99;
+}
+
+/* Estilos para el Visor de Documentos */
+.btn-action {
+    background-color: transparent;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.btn-action:hover {
+    background-color: #f0f0f0;
+}
+
+.btn-nav {
+    border-radius: 50% !important;
+    padding: 0.35rem 0.6rem !important;
+}
+
+.btn-principal {
+    background-color: #004d99;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 0.25rem;
+    transition: background-color 0.3s ease;
+    border: none;
+}
+
+.btn-principal:hover {
+    background-color: #003366;
+    color: #fff;
+}
+
+.btn-link-back {
+    color: #495057;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    font-weight: 600;
+}
+
+.btn-link-back:hover {
+    color: #004d99;
+}
+
+.document-viewer {
+    border: 1px solid #e0e0e0;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.embed-responsive {
+    height: 65vh;
+}
+
+.img-fit {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    margin: auto;
+}
+
+/* Estilos Responsivos */
+@media (max-width: 768px) {
+    body {
+        padding-top: 10px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .logo {
+        flex-direction: column;
+        gap: 5px;
+        margin-bottom: 10px;
+    }
+
+    .academias img {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .menu-icon {
+        display: flex;
+        align-self: flex-start;
+        margin-top: 10px;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form .form-control,
+    .search-form .form-select,
+    .search-form .btn {
+        width: 100%;
+        margin-bottom: 10px;
+        border-radius: 4px;
+    }
+
+    .search-form .btn {
+        padding: 15px;
+    }
+
+    .search-form .btn.search-button {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .search-sponsor {
+        text-align: center;
+    }
+    
+    .content-section {
+        padding: 10px;
+        margin: 10px auto;
+    }
+
+    .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

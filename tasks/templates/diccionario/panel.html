@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Diccionarios{% endblock %}
+
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="{% static 'css/externo/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/externo/dataTables.bootstrap5.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/propio/diccionario.css' %}">
+    
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+    <div class="panel-header">
+        <h3 class="mb-0">Panel de Diccionarios</h3>
+        <a href="{% url 'vista_crear_diccionario' %}" class="btn btn-new-diccionario d-flex align-items-center">
+            <i class="bi bi-plus-circle me-2"></i> Nuevo Diccionario
+        </a>
+    </div>
+
+    {% if diccionarios %}
+        <div class="table-responsive">
+            <table class="table align-middle mb-0" id="tabla">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Autor</th>
+                        <th scope="col">Fecha Creación</th>
+                        <th scope="col" class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for diccionario in diccionarios %}
+                        <tr>
+                            <td class="fw-bold text-truncate" style="max-width: 200px;">{{ diccionario.nombre }}</td>
+                            <td class="text-muted text-truncate" style="max-width: 150px;">{{ diccionario.autor }}</td>
+                            <td class="text-muted text-truncate">{{ diccionario.fecha_creacion|date:"d/m/Y" }}</td>
+                            <td class="text-center">
+                                <div class="btn-group-actions">
+                                    <a href="{% url 'vista_coleccion_diccionario' diccionario.id %}" class="btn btn-action btn-ver" data-bs-toggle="tooltip" title="Ver Colección">
+                                        <i class="bi bi-folder"></i>
+                                    </a>
+                                    <a href="{% url 'vista_editar_diccionario' diccionario.id %}" class="btn btn-action btn-editar" data-bs-toggle="tooltip" title="Editar">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-action btn-eliminar confirm-delete-btn"
+                                       data-delete-url="{% url 'eliminar_diccionario' diccionario.id %}" 
+                                       data-item-name="{{ diccionario.nombre }}"
+                                       data-item-type="diccionario" data-bs-toggle="tooltip" title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center p-4 shadow-sm" role="alert">
+            <h4 class="alert-heading"><i class="bi bi-info-circle-fill me-2"></i> Información</h4>
+            <p class="mb-0">No hay diccionarios registrados. Haz clic en "Nuevo Diccionario" para añadir uno.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'JavaScript/externo/jquery-3.7.1.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/dataTables.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/dataTables.bootstrap5.js' %}"></script>
+    <script src="{% static 'JavaScript/externo/sweetalert.js' %}"></script>
+    
+    <script src="{% static 'JavaScript/datatables.js' %}"></script>
+{% endblock %}

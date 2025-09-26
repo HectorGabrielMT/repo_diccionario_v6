@@ -1,0 +1,292 @@
+:root {
+    --color-principal: #002A5A;
+}
+body {
+  font-family: 'Merriweather',arial, Georgia, serif!important;
+  margin: 0;
+}
+
+.blue-title-swal {
+    color: var(--color-principal) !important; /* Un azul común de Bootstrap, puedes cambiarlo */
+}
+/* --- VISOR DE ARCHIVOS --- */
+.visor-archivo {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+/* PDF: un poco más grande */
+.visor-archivo object {
+    width: 100%;
+    height: 60vh;
+    border: 1px solid #dee2e6;
+    border-radius: .25rem;
+    box-shadow: 0 0 .5rem rgba(0,0,0,.1);
+}
+
+/* Imagen: escala sin superar 50vh */
+.visor-archivo img {
+    max-width: 100%;
+    max-height: 50vh;
+    height: auto;
+    border: 1px solid #dee2e6;
+    border-radius: .25rem;
+    box-shadow: 0 0 .5rem rgba(0,0,0,.1);
+}
+
+/* --- CARTAS --- */
+.card-busqueda:hover {
+    transform: scale(1.015);
+    box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.25);
+}
+
+/* --- CLICK FILAS DE LISTA --- */
+.fila-clicable {
+    cursor: pointer;
+}
+
+.fila-clicable:hover {
+    background-color: #f8f9fa;
+}
+
+/* --- DATATABLES --- */
+.dataTables_length label {
+    font-size: 0.8rem;
+}
+
+.dataTables_length select {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+}
+
+
+
+
+/* --- BARRA DE NAVEGACION (Versión con diseño responsivo estable) --- */
+:root {
+    --color-principal: #002A5A;
+    --color-acento: #530015;
+    --color-hover-gray: #e4e6eb;
+    --color-active-blue: #004d99;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    height: 90px;
+    padding: 0 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-left: 1.5rem;
+    justify-content: flex-start;
+}
+
+.navbar-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #65676b;
+}
+
+.navbar-logo {
+    height: 60px;
+}
+
+.nav-logo-text {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.navbar-title-group {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+.navbar-subtitle {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-top: 2px;
+}
+
+/* OCULTAR el botón de menú en escritorio */
+.menu-toggle {
+    display: none; 
+}
+
+.navbar-right-wrapper {
+    justify-self: end;
+    margin: 0 1rem;
+}
+
+.navbar-right {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.5rem;
+}
+
+.navbar-right li {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-bottom 0.2s ease;
+}
+
+.navbar-icon-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 500;
+    color: #65676b;
+    gap: 5px;
+    transition: color 0.2s ease;
+}
+
+.navbar-icon-link i {
+    font-size: 1.5rem;
+}
+
+.nav-link-text {
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Efectos de Hover y Active */
+.navbar-right li:hover {
+    background-color: var(--color-hover-gray);
+    border-radius: 8px;
+}
+
+.navbar-right li:hover a {
+    color: var(--color-principal);
+}
+
+.navbar-right li.active {
+    border-bottom: 3px solid var(--color-principal);
+}
+
+.navbar-right li.active a {
+    color: var(--color-principal);
+}
+
+/* ------------------------------------------- */
+/* Media Queries para móviles (max-width: 768px) */
+/* ------------------------------------------- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 0.5rem 1rem;
+    }
+
+    .navbar-left {
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 0;
+    }
+
+    .navbar-title-group {
+        display: none;
+    }
+
+    /* MOSTRAR el botón de menú en móvil */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 30px;
+        height: 25px;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background: var(--color-principal);
+        border-radius: 3px;
+    }
+    
+    /* OCULTAR el contenedor de enlaces por defecto en móvil */
+    .navbar-right-wrapper {
+        display: none; 
+        width: 100%;
+        margin: 0;
+    }
+
+    /* MOSTRAR el menú cuando se activa con JavaScript */
+    .navbar-right-wrapper.active {
+        display: block; 
+    }
+
+    /* Estilos del menú desplegado */
+    .navbar-right {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        margin-top: 1rem;
+        margin: 0;
+    }
+    
+    .navbar-right li {
+        width: 100%;
+        padding: 0;
+        height: auto;
+        border-bottom: 1px solid #eee;
+    }
+
+    .navbar-right li:hover {
+        background-color: #f0f2f5;
+    }
+
+    .navbar-icon-link {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        justify-content: flex-start;
+        padding: 0.8rem 1rem;
+        width: 100%;
+        color: var(--color-texto);
+    }
+    
+    .navbar-icon-link i {
+        font-size: 1.2rem;
+    }
+
+    .navbar-right li.active {
+        border-bottom: none;
+        background-color: var(--color-hover-gray);
+    }
+    
+    .navbar-right li.active a {
+        color: var(--color-principal);
+    }
+}

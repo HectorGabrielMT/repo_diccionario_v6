@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Autenticación{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/externo/bootstrap.min.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/propio/usuario.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container my-5 d-flex flex-column align-items-center">
+    <div class="panel-header w-100" style="max-width: 450px;">
+        <h3 class="mb-0">Autenticación</h3>
+    </div>
+    <form action="{% url 'autenticar_usuario' %}" method="post" class="w-100" style="max-width: 450px;">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="usuario" class="form-label">
+                Usuario <span class="text-danger">*</span>
+            </label>
+            <input type="text" class="form-control" id="usuario" name="usuario"
+                value="{{ usuario|default:'' }}" autocomplete="off" autofocus>
+        </div>
+
+        <div class="mb-4">
+            <label for="clave" class="form-label">
+                Clave <span class="text-danger">*</span>
+            </label>
+            <input type="password" class="form-control" id="clave" name="clave" autocomplete="off">
+        </div>
+
+        <div class="d-grid gap-3 pt-2">
+            <button type="submit" class="btn btn-principal d-flex align-items-center justify-content-center">
+                <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i> Verificar
+            </button>
+            <a href="{% url 'vista_principal' %}" class="btn btn-link-back d-flex align-items-center justify-content-center">
+                <i class="bi bi-arrow-left me-2" aria-hidden="true"></i> Volver al Panel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
